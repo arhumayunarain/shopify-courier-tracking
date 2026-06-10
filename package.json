@@ -1,0 +1,11 @@
+{
+  "name": "shopify-courier-tracking",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Self-hosted order-tracking page for Shopify stores using PostEx and Leopards courier APIs",
+  "license": "MIT",
+  "devDependencies": {
+    "vercel": "^50.40.0"
+  }
+}

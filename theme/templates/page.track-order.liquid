@@ -1,0 +1,27 @@
+{% comment %}
+  Track Order page template
+  Applied to the "Track Order" page in Shopify admin
+{% endcomment %}
+
+{% layout 'theme' %}
+
+<div class="page-width">
+  <div class="grid">
+    <div class="grid__item medium-up--two-thirds medium-up--push-one-sixth">
+
+      <header class="section-header text-center">
+        <h1 class="section-header__title h2">{{ page.title }}</h1>
+        <p class="section-header__subtitle">Enter your tracking number below</p>
+      </header>
+
+      <div class="tracking-container">
+        {% render 'track-order-form' %}
+        <div id="tracking-result" class="tracking-result hidden" role="region" aria-live="polite"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{{ 'track-order.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'track-order.js' | asset_url }}" defer></script>

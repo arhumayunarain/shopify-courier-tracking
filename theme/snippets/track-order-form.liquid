@@ -1,0 +1,39 @@
+{% comment %}
+  Track Order form snippet
+  Accessible form for entering PostEx tracking number
+{% endcomment %}
+
+<form id="tracking-form" class="tracking-form" role="search" aria-label="Order tracking search">
+  <div class="form-field">
+    <label for="tracking-number" class="visually-hidden">
+      Tracking Number
+    </label>
+    <input
+      type="text"
+      id="tracking-number"
+      name="trackingNumber"
+      class="tracking-input"
+      placeholder="Enter tracking number"
+      required
+      pattern="[A-Za-z0-9]{8,20}"
+      inputmode="text"
+      aria-describedby="input-help"
+      autocomplete="off"
+    >
+    <span id="input-help" class="form-help">
+      Enter your PostEx or Leopards tracking number
+    </span>
+  </div>
+
+  {%- comment %}Honeypot anti-bot field{% endcomment -%}
+  <div class="form-trap visually-hidden" style="display:none" aria-hidden="true">
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" tabindex="-1" autocomplete="off">
+  </div>
+
+  <button type="submit" class="tracking-button btn btn--primary">
+    Track Order
+  </button>
+
+  <div id="input-feedback" class="form-feedback hidden" role="alert" aria-live="polite"></div>
+</form>
